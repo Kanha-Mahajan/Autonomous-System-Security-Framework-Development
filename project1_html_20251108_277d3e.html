@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIELDMAIL AI | AI-Powered Phishing & Email Protection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --danger-color: #ff6b6b;
+            --warning-color: #ffd93d;
+            --success-color: #6bcf7f;
+            --dark-color: #1a1a2e;
+            --darker-color: #16213e;
+            --light-color: #ffffff;
+            --gray-color: #2d2d44;
+            
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-dark: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-color);
+            color: var(--light-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--gradient-dark);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--light-color);
+        }
+
+        .nav-logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--light-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient-dark);
+            display: flex;
+            align-items: center;
+            padding: 100px 20px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-danger {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning-color);
+            color: #333;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 500px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-card.ai {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-card.phishing {
+            top: 30%;
+            right: 20%;
+            animation-delay: 1.5s;
+        }
+
+        .floating-card.nlp {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 3s;
+        }
+
+        .floating-card.security {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 4.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 80px 0;
+            background: var(--darker-color);
+        }
+
+        .problem-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: var(--gray-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-left: 4px solid;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .problem-card.danger {
+            border-left-color: var(--danger-color);
+        }
+
+        .problem-card.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .problem-card.info {
+            border-left-color: var(--accent-color);
+        }
+
+        .problem-card i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card.danger i { color: var(--danger-color); }
+        .problem-card.warning i { color: var(--warning-color); }
+        .problem-card.info i { color: var(--accent-color); }
+
+        .problem-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Framework Section */
+        .framework-section {
+            padding: 80px 0;
+            background: var(--dark-color);
+        }
+
+        .framework-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .framework-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .framework-step {
+            background: var(--gray-color);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 300px;
+            transition: transform 0.3s ease;
+        }
+
+        .framework-step:hover {
+            transform: scale(1.05);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .step-icon.detect {
+            background: var(--gradient-secondary);
+        }
+
+        .step-icon.analyze {
+            background: var(--gradient-primary);
+        }
+
+        .step-icon.protect {
+            background: var(--success-color);
+        }
+
+        .framework-step h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .framework-step ul {
+            list-style: none;
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        .framework-step li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .framework-step li:before {
+            content: "✓";
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .framework-arrow {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 80px 0;
+            background: var(--darker-color);
+        }
+
+        .features-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--gray-color);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 80px 0;
+            background: var(--dark-color);
+        }
+
+        .demo-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            background: var(--gray-color);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .demo-controls {
+            background: var(--darker-color);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .control-group select, .control-group textarea, .control-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            background: var(--dark-color);
+            color: white;
+            border: 1px solid var(--primary-color);
+            font-family: inherit;
+        }
+
+        .control-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .demo-visualization {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .email-preview {
+            background: var(--darker-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .email-header {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .email-subject {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .email-sender {
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        .email-body {
+            line-height: 1.6;
+        }
+
+        .analysis-results {
+            background: var(--darker-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .result-label {
+            font-weight: 600;
+        }
+
+        .result-value {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .value-safe { background: var(--success-color); color: white; }
+        .value-warning { background: var(--warning-color); color: #333; }
+        .value-danger { background: var(--danger-color); color: white; }
+
+        .security-log {
+            background: var(--darker-color);
+            border-radius: 10px;
+            padding: 1rem;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .timestamp {
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 60px 0;
+            background: var(--gradient-dark);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #cccccc;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 100px 20px 50px;
+            min-height: 100vh;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-body {
+            background: var(--darker-color);
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 100vh;
+            padding-top: 70px;
+        }
+
+        .dashboard-sidebar {
+            background: var(--gray-color);
+            padding: 2rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .status-widget .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .status-item.secure i { color: var(--success-color); }
+        .status-item.monitoring i { color: var(--warning-color); }
+        .status-item.danger i { color: var(--danger-color); }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .threat-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .no-threats {
+            text-align: center;
+            color: #888;
+            font-style: italic;
+            padding: 1rem;
+        }
+
+        .dashboard-main {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--gray-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            color: #cccccc;
+            font-size: 0.9rem;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container {
+            background: var(--gray-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            height: 300px;
+        }
+
+        .chart-container h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .monitoring-section {
+            background: var(--gray-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .monitoring-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .monitoring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .monitor-card {
+            background: var(--darker-color);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .monitor-card.suspicious {
+            border-left-color: var(--warning-color);
+        }
+
+        .monitor-card.malicious {
+            border-left-color: var(--danger-color);
+        }
+
+        .monitor-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--light-color);
+        }
+
+        .monitor-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .monitor-status.secure i { color: var(--success-color); }
+        .monitor-status.warning i { color: var(--warning-color); }
+        .monitor-status.danger i { color: var(--danger-color); }
+
+        .monitor-data {
+            font-size: 0.8rem;
+            color: #cccccc;
+        }
+
+        .monitor-data div {
+            margin-bottom: 0.2rem;
+        }
+
+        .log-section {
+            background: var(--gray-color);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .log-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: var(--darker-color);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .log-entry {
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+
+        .log-entry.info { border-left: 3px solid var(--accent-color); }
+        .log-entry.success { border-left: 3px solid var(--success-color); }
+        .log-entry.warning { border-left: 3px solid var(--warning-color); }
+        .log-entry.danger { border-left: 3px solid var(--danger-color); }
+
+        .log-time {
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        /* AI Analysis Page */
+        .analysis-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .email-input-section {
+            background: var(--gray-color);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .analysis-results-section {
+            background: var(--gray-color);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .threat-breakdown {
+            background: var(--darker-color);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .breakdown-item {
+            margin: 1rem 0;
+        }
+
+        .breakdown-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .breakdown-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .breakdown-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .fill-safe { background: var(--success-color); }
+        .fill-warning { background: var(--warning-color); }
+        .fill-danger { background: var(--danger-color); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--darker-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 120px 20px 50px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-sidebar {
+                display: none;
+            }
+            
+            .charts-row, .demo-container, .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>SHIELDMAIL AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#home" class="nav-link" onclick="showPage('home')">Home</a></li>
+                <li class="nav-item"><a href="#dashboard" class="nav-link" onclick="showPage('dashboard')">Dashboard</a></li>
+                <li class="nav-item"><a href="#analyzer" class="nav-link" onclick="showPage('analyzer')">Email Analyzer</a></li>
+                <li class="nav-item"><a href="#simulator" class="nav-link" onclick="showPage('simulator')">Threat Simulator</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">AI-Powered <span class="highlight">Phishing Protection</span></h1>
+                <p class="hero-subtitle">Advanced machine learning and NLP to detect and prevent sophisticated email threats before they reach your inbox</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('analyzer')">
+                        <i class="fas fa-search"></i> Analyze Email
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('dashboard')">
+                        <i class="fas fa-tachometer-alt"></i> Security Dashboard
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card ai">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Detection</span>
+                </div>
+                <div class="floating-card phishing">
+                    <i class="fas fa-fish"></i>
+                    <span>Phishing Prevention</span>
+                </div>
+                <div class="floating-card nlp">
+                    <i class="fas fa-language"></i>
+                    <span>NLP Analysis</span>
+                </div>
+                <div class="floating-card security">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Enterprise Security</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem Statement -->
+        <section class="problem-section">
+            <div class="container">
+                <h2>The Growing Email Threat Landscape</h2>
+                <div class="problem-grid">
+                    <div class="problem-card danger">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Sophisticated Attacks</h3>
+                        <p>Modern phishing emails bypass traditional filters using social engineering and AI-generated content</p>
+                    </div>
+                    <div class="problem-card warning">
+                        <i class="fas fa-user-secret"></i>
+                        <h3>Business Email Compromise</h3>
+                        <p>Targeted attacks impersonate executives to trick employees into transferring money or data</p>
+                    </div>
+                    <div class="problem-card info">
+                        <i class="fas fa-clock"></i>
+                        <h3>Real-Time Detection Needed</h3>
+                        <p>Traditional security can't keep up with evolving threats that require instant analysis</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Framework Section -->
+        <section class="framework-section">
+            <div class="container">
+                <h2>Our AI-Powered Detection Framework</h2>
+                <div class="framework-visual">
+                    <div class="framework-step">
+                        <div class="step-icon detect">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>DETECT</h3>
+                        <p>Advanced threat identification using multiple AI models</p>
+                        <ul>
+                            <li>NLP Content Analysis</li>
+                            <li>Link & Attachment Scanning</li>
+                            <li>Sender Reputation Check</li>
+                            <li>Behavioral Pattern Recognition</li>
+                        </ul>
+                    </div>
+                    <div class="framework-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="framework-step">
+                        <div class="step-icon analyze">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>ANALYZE</h3>
+                        <p>Deep learning models assess threat probability</p>
+                        <ul>
+                            <li>Intent Analysis</li>
+                            <li>Sentiment Detection</li>
+                            <li>Context Understanding</li>
+                            <li>Risk Scoring</li>
+                        </ul>
+                    </div>
+                    <div class="framework-arrow">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="framework-step">
+                        <div class="step-icon protect">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>PROTECT</h3>
+                        <p>Automated response and user protection</p>
+                        <ul>
+                            <li>Real-time Blocking</li>
+                            <li>User Alerting</li>
+                            <li>Threat Intelligence</li>
+                            <li>Incident Response</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2>Advanced Detection Capabilities</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>NLP Content Analysis</h3>
+                        <p>Natural Language Processing to understand email intent, sentiment, and suspicious patterns in real-time</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3>Link Intelligence</h3>
+                        <p>Real-time analysis of URLs for phishing domains, malicious redirects, and suspicious landing pages</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h3>Attachment Scanning</h3>
+                        <p>Deep inspection of attachments for malware, macros, and embedded threats using behavioral analysis</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-chart"></i>
+                        </div>
+                        <h3>Behavior Profiling</h3>
+                        <p>AI models learn normal user behavior to detect anomalies in email interactions and flag suspicious activity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="99.7">0</div>
+                        <div class="stat-label">Detection Accuracy</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">ms Analysis Time</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="100000">0</div>
+                        <div class="stat-label">Threats Blocked Daily</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="24">0</div>
+                        <div class="stat-label">/7 Protection</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page-section">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <aside class="dashboard-sidebar">
+                <div class="sidebar-section">
+                    <h3>System Overview</h3>
+                    <div class="status-widget">
+                        <div class="status-item secure">
+                            <i class="fas fa-check-circle"></i>
+                            <span>AI Models Active</span>
+                        </div>
+                        <div class="status-item monitoring">
+                            <i class="fas fa-eye"></i>
+                            <span>Real-time Monitoring</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="runThreatScan()">
+                            <i class="fas fa-search"></i> Threat Scan
+                        </button>
+                        <button class="action-btn" onclick="updateAImodels()">
+                            <i class="fas fa-sync"></i> Update AI Models
+                        </button>
+                        <button class="action-btn" onclick="generateSecurityReport()">
+                            <i class="fas fa-chart-bar"></i> Security Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Active Threats</h3>
+                    <div id="threat-list" class="threat-list">
+                        <div class="no-threats">No active threats detected</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Header Stats -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="emails-scanned">0</div>
+                            <div class="stat-label">Emails Scanned Today</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="threats-blocked">0</div>
+                            <div class="stat-label">Threats Blocked</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="response-time">0ms</div>
+                            <div class="stat-label">Avg Response Time</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="ai-accuracy">0%</div>
+                            <div class="stat-label">AI Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container">
+                        <h3>Threat Type Distribution</h3>
+                        <canvas id="threatChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Detection Performance</h3>
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Real-time Monitoring -->
+                <div class="monitoring-section">
+                    <h3>Recent Threat Alerts</h3>
+                    <div class="monitoring-grid">
+                        <div class="monitor-card">
+                            <h4>CEO Fraud Attempt</h4>
+                            <div class="monitor-status danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>HIGH RISK</span>
+                            </div>
+                            <div class="monitor-data">
+                                <div>From: ceo@company.com</div>
+                                <div>Subject: Urgent Wire Transfer</div>
+                                <div>Detected: 5 minutes ago</div>
+                                <div>Action: Blocked & Quarantined</div>
+                            </div>
+                        </div>
+                        <div class="monitor-card suspicious">
+                            <h4>Suspicious Invoice</h4>
+                            <div class="monitor-status warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>MEDIUM RISK</span>
+                            </div>
+                            <div class="monitor-data">
+                                <div>From: accounting@vendor.net</div>
+                                <div>Subject: Invoice #INV-7842</div>
+                                <div>Detected: 12 minutes ago</div>
+                                <div>Action: Under Review</div>
+                            </div>
+                        </div>
+                        <div class="monitor-card malicious">
+                            <h4>Phishing Campaign</h4>
+                            <div class="monitor-status danger">
+                                <i class="fas fa-skull-crossbones"></i>
+                                <span>CRITICAL</span>
+                            </div>
+                            <div class="monitor-data">
+                                <div>From: security@bank-support.com</div>
+                                <div>Subject: Account Verification Required</div>
+                                <div>Detected: 25 minutes ago</div>
+                                <div>Action: Blocked & Reported</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Log -->
+                <div class="log-section">
+                    <h3>Security Event Log</h3>
+                    <div class="log-container" id="security-log">
+                        <div class="log-entry info">
+                            <span class="log-time">12:00:00</span>
+                            <span class="log-message">AI protection system initialized - All models active</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Email Analyzer Page -->
+    <section id="analyzer" class="page-section">
+        <div class="analysis-container">
+            <h1>AI Email Threat Analyzer</h1>
+            <p>Real-time analysis of email content, links, and attachments using advanced machine learning models</p>
+            
+            <div class="analysis-grid">
+                <div class="email-input-section">
+                    <h3>Analyze Email Content</h3>
+                    <div class="control-group">
+                        <label for="email-subject">Email Subject:</label>
+                        <input type="text" id="email-subject" placeholder="Enter email subject..." value="Urgent: Your Account Needs Verification">
+                    </div>
+                    <div class="control-group">
+                        <label for="email-sender">Sender Address:</label>
+                        <input type="text" id="email-sender" placeholder="sender@domain.com" value="security@your-bank-support.com">
+                    </div>
+                    <div class="control-group">
+                        <label for="email-body">Email Content:</label>
+                        <textarea id="email-body" placeholder="Paste email content here...">Dear Customer,
+
+We've detected suspicious activity on your account. To prevent temporary suspension, please verify your identity immediately by clicking the link below:
+
+https://your-bank-security-verify.com/account-update
+
+This is required within 24 hours to maintain account access.
+
+Sincerely,
+Bank Security Team</textarea>
+                    </div>
+                    <div class="control-group">
+                        <label for="email-links">Suspicious Links (comma separated):</label>
+                        <input type="text" id="email-links" placeholder="https://..." value="https://your-bank-security-verify.com/account-update, http://phishing-site.net/login">
+                    </div>
+                    <button id="analyze-email" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                        <i class="fas fa-brain"></i> Analyze with AI
+                    </button>
+                </div>
+
+                <div class="analysis-results-section">
+                    <h3>AI Analysis Results</h3>
+                    <div class="analysis-results">
+                        <div class="result-item">
+                            <span class="result-label">Overall Threat Score</span>
+                            <span class="result-value value-safe" id="overall-score">SAFE</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Content Analysis</span>
+                            <span class="result-value value-safe" id="content-score">LOW RISK</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Link Safety</span>
+                            <span class="result-value value-safe" id="link-score">SAFE</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Sender Reputation</span>
+                            <span class="result-value value-safe" id="sender-score">TRUSTED</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Intent Analysis</span>
+                            <span class="result-value value-safe" id="intent-score">BENIGN</span>
+                        </div>
+                    </div>
+
+                    <div class="threat-breakdown">
+                        <h4>Threat Breakdown</h4>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span>Social Engineering</span>
+                                <span id="social-score">0%</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill fill-safe" id="social-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span>Urgency Detection</span>
+                                <span id="urgency-score">0%</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill fill-safe" id="urgency-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span>Link Risk</span>
+                                <span id="link-risk-score">0%</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill fill-safe" id="link-risk-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="breakdown-item">
+                            <div class="breakdown-header">
+                                <span>Sender Verification</span>
+                                <span id="sender-risk-score">0%</span>
+                            </div>
+                            <div class="breakdown-bar">
+                                <div class="breakdown-fill fill-safe" id="sender-risk-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-log" style="margin-top: 1rem;">
+                        <h4>Analysis Log</h4>
+                        <div class="log-container" id="analysis-log">
+                            <div class="log-entry info">
+                                <span class="timestamp">12:00:00</span>
+                                <span class="message">Ready to analyze email content</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Threat Simulator Page -->
+    <section id="simulator" class="page-section">
+        <div class="analysis-container">
+            <h1>Phishing Threat Simulator</h1>
+            <p>Test and understand different phishing techniques with interactive simulations</p>
+            
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <h3>Simulation Controls</h3>
+                    <div class="control-group">
+                        <label for="phishing-type">Phishing Attack Type:</label>
+                        <select id="phishing-type">
+                            <option value="ceo-fraud">CEO Fraud / Business Email Compromise</option>
+                            <option value="account-verification">Account Verification Scam</option>
+                            <option value="invoice-fraud">Fake Invoice</option>
+                            <option value="credential-harvesting">Credential Harvesting</option>
+                            <option value="malware-attachment">Malware Attachment</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="sophistication-level">Attack Sophistication:</label>
+                        <select id="sophistication-level">
+                            <option value="basic">Basic (Obvious phishing)</option>
+                            <option value="intermediate">Intermediate (Some social engineering)</option>
+                            <option value="advanced">Advanced (Highly targeted)</option>
+                            <option value="ai-generated">AI-Generated (Very sophisticated)</option>
+                        </select>
+                    </div>
+                    <button id="launch-simulation" class="btn btn-danger" style="width: 100%; margin-bottom: 1rem;">
+                        <i class="fas fa-bug"></i> Launch Simulation
+                    </button>
+                    <button id="show-defense" class="btn btn-success" style="width: 100%; display: none;">
+                        <i class="fas fa-shield-alt"></i> Show AI Defense
+                    </button>
+                </div>
+
+                <div class="demo-visualization">
+                    <div class="email-preview" id="simulated-email">
+                        <div class="email-header">
+                            <div class="email-subject">Select a phishing type to simulate</div>
+                            <div class="email-sender">From: example@domain.com</div>
+                        </div>
+                        <div class="email-body">
+                            <p>Choose a phishing simulation from the left panel to see how different attacks appear and how our AI detects them.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-results">
+                        <div class="result-item">
+                            <span class="result-label">AI Detection Confidence</span>
+                            <span class="result-value value-safe" id="detection-confidence">0%</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">User Risk Level</span>
+                            <span class="result-value value-safe" id="user-risk">LOW</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Recommended Action</span>
+                            <span class="result-value value-safe" id="recommended-action">NONE</span>
+                        </div>
+                    </div>
+
+                    <div class="security-log">
+                        <h4>Simulation Log</h4>
+                        <div class="log-container" id="simulation-log">
+                            <div class="log-entry info">
+                                <span class="timestamp">12:00:00</span>
+                                <span class="message">Phishing simulator ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ==================== MAIN APPLICATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initNavigation();
+            initEmailAnalyzer();
+            initPhishingSimulator();
+            initStatsCounter();
+            initDashboard();
+            initScrollAnimations();
+        });
+
+        // ==================== PAGE NAVIGATION ====================
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'dashboard') {
+                initDashboardCharts();
+            }
+        }
+
+        // ==================== NAVIGATION ====================
+        function initNavigation() {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+            }
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // ==================== EMAIL ANALYZER ====================
+        function initEmailAnalyzer() {
+            const analyzeBtn = document.getElementById('analyze-email');
+            
+            if (!analyzeBtn) return;
+            
+            analyzeBtn.addEventListener('click', function() {
+                const subject = document.getElementById('email-subject').value;
+                const sender = document.getElementById('email-sender').value;
+                const body = document.getElementById('email-body').value;
+                const links = document.getElementById('email-links').value;
+                
+                addAnalysisLog('Starting AI analysis of email content...', 'info');
+                
+                // Simulate AI processing
+                setTimeout(() => {
+                    analyzeEmailContent(subject, sender, body, links);
+                }, 1500);
+            });
+            
+            function analyzeEmailContent(subject, sender, body, links) {
+                // AI analysis simulation
+                let threatScore = calculateThreatScore(subject, sender, body, links);
+                
+                updateThreatIndicators(threatScore);
+                updateBreakdownBars(threatScore);
+                
+                addAnalysisLog('AI analysis complete - Threat assessment generated', 'success');
+                addAnalysisLog(`Overall risk level: ${getRiskLevel(threatScore.overall)}`, 
+                             threatScore.overall > 70 ? 'danger' : threatScore.overall > 30 ? 'warning' : 'success');
+            }
+            
+            function calculateThreatScore(subject, sender, body, links) {
+                // Simulate AI analysis
+                let scores = {
+                    overall: 0,
+                    social: 0,
+                    urgency: 0,
+                    linkRisk: 0,
+                    senderRisk: 0
+                };
+                
+                // Check for urgency keywords
+                const urgencyWords = ['urgent', 'immediately', 'asap', 'required', 'verify', 'suspend', 'action required'];
+                urgencyWords.forEach(word => {
+                    if (subject.toLowerCase().includes(word) || body.toLowerCase().includes(word)) {
+                        scores.urgency += 15;
+                    }
+                });
+                
+                // Check for social engineering
+                const socialWords = ['verify', 'confirm', 'password', 'account', 'security', 'click', 'link'];
+                socialWords.forEach(word => {
+                    if (body.toLowerCase().includes(word)) {
+                        scores.social += 10;
+                    }
+                });
+                
+                // Check sender reputation
+                if (sender.includes('support') || sender.includes('security') || sender.includes('verify')) {
+                    scores.senderRisk += 25;
+                }
+                
+                // Check for suspicious domains in links
+                if (links.includes('http://') || links.includes('verify') || links.includes('security')) {
+                    scores.linkRisk += 30;
+                }
+                
+                // Calculate overall score
+                scores.overall = Math.min(100, scores.social + scores.urgency + scores.linkRisk + scores.senderRisk);
+                
+                return scores;
+            }
+            
+            function updateThreatIndicators(scores) {
+                const overallScore = document.getElementById('overall-score');
+                const contentScore = document.getElementById('content-score');
+                const linkScore = document.getElementById('link-score');
+                const senderScore = document.getElementById('sender-score');
+                const intentScore = document.getElementById('intent-score');
+                
+                // Update overall score
+                updateRiskIndicator(overallScore, scores.overall, 'Overall Threat Score');
+                
+                // Update individual scores
+                updateRiskIndicator(contentScore, Math.max(scores.social, scores.urgency), 'Content Analysis');
+                updateRiskIndicator(linkScore, scores.linkRisk, 'Link Safety');
+                updateRiskIndicator(senderScore, scores.senderRisk, 'Sender Reputation');
+                updateRiskIndicator(intentScore, scores.overall, 'Intent Analysis');
+            }
+            
+            function updateRiskIndicator(element, score, label) {
+                if (score > 70) {
+                    element.textContent = 'HIGH RISK';
+                    element.className = 'result-value value-danger';
+                } else if (score > 30) {
+                    element.textContent = 'MEDIUM RISK';
+                    element.className = 'result-value value-warning';
+                } else {
+                    element.textContent = 'LOW RISK';
+                    element.className = 'result-value value-safe';
+                }
+            }
+            
+            function updateBreakdownBars(scores) {
+                // Update scores
+                document.getElementById('social-score').textContent = scores.social + '%';
+                document.getElementById('urgency-score').textContent = scores.urgency + '%';
+                document.getElementById('link-risk-score').textContent = scores.linkRisk + '%';
+                document.getElementById('sender-risk-score').textContent = scores.senderRisk + '%';
+                
+                // Update bars
+                updateBreakdownBar('social-bar', scores.social);
+                updateBreakdownBar('urgency-bar', scores.urgency);
+                updateBreakdownBar('link-risk-bar', scores.linkRisk);
+                updateBreakdownBar('sender-risk-bar', scores.senderRisk);
+            }
+            
+            function updateBreakdownBar(barId, score) {
+                const bar = document.getElementById(barId);
+                bar.style.width = score + '%';
+                
+                if (score > 70) {
+                    bar.className = 'breakdown-fill fill-danger';
+                } else if (score > 30) {
+                    bar.className = 'breakdown-fill fill-warning';
+                } else {
+                    bar.className = 'breakdown-fill fill-safe';
+                }
+            }
+            
+            function getRiskLevel(score) {
+                if (score > 70) return 'HIGH';
+                if (score > 30) return 'MEDIUM';
+                return 'LOW';
+            }
+            
+            function addAnalysisLog(message, type = 'info') {
+                const logContainer = document.getElementById('analysis-log');
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry ${type}`;
+                
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                
+                logEntry.innerHTML = `
+                    <span class="timestamp">${timeString}</span>
+                    <span class="message">${message}</span>
+                `;
+                
+                logContainer.insertBefore(logEntry, logContainer.firstChild);
+                
+                while (logContainer.children.length > 10) {
+                    logContainer.removeChild(logContainer.lastChild);
+                }
+            }
+        }
+
+        // ==================== PHISHING SIMULATOR ====================
+        function initPhishingSimulator() {
+            const launchBtn = document.getElementById('launch-simulation');
+            const defenseBtn = document.getElementById('show-defense');
+            
+            if (!launchBtn) return;
+            
+            const phishingTemplates = {
+                'ceo-fraud': {
+                    subject: 'URGENT: Wire Transfer Required',
+                    sender: 'ceo@your-company.com',
+                    body: `Team,
+
+I need an immediate wire transfer of $47,800 to complete an acquisition. This is time-sensitive and confidential.
+
+Please process the transfer to:
+Account: 4839201845
+Routing: 021000021
+Bank: International Business Bank
+Beneficiary: Global Acquisition Partners
+
+Email me once completed. I'm in meetings but will check periodically.
+
+Best,
+Jennifer Wilson
+CEO`
+                },
+                'account-verification': {
+                    subject: 'Action Required: Verify Your Account',
+                    sender: 'security@bank-support.com',
+                    body: `Dear Valued Customer,
+
+We've detected unusual login activity on your account from a new device. To protect your account, we need you to verify your identity.
+
+Please click the link below to verify your account within the next 24 hours:
+http://bank-security-verify.net/account-update
+
+Failure to verify may result in temporary account suspension.
+
+Sincerely,
+Security Team
+Your Bank Name`
+                },
+                'invoice-fraud': {
+                    subject: 'INVOICE #INV-7842 - Payment Overdue',
+                    sender: 'accounting@tech-supplies.com',
+                    body: `Dear Accounts Payable,
+
+Attached is invoice #INV-7842 for IT equipment delivered last month. Payment is now 15 days overdue.
+
+Invoice Amount: $8,450.00
+Due Date: Immediately
+
+Please process payment to:
+Account: 5820394855
+Routing: 122000661
+
+If you have any questions, contact me at accounting@tech-supplies.com.
+
+Regards,
+Michael Chen
+Accounting Department`
+                }
+            };
+            
+            launchBtn.addEventListener('click', function() {
+                const phishingType = document.getElementById('phishing-type').value;
+                const sophistication = document.getElementById('sophistication-level').value;
+                
+                const template = phishingTemplates[phishingType];
+                if (template) {
+                    displayPhishingEmail(template);
+                    simulateAIDetection(phishingType, sophistication);
+                    defenseBtn.style.display = 'block';
+                }
+                
+                addSimulationLog(`Launched ${phishingType} phishing simulation`, 'warning');
+            });
+            
+            defenseBtn.addEventListener('click', function() {
+                showAIDefense();
+                defenseBtn.style.display = 'none';
+                addSimulationLog('AI defense mechanisms activated', 'success');
+            });
+            
+            function displayPhishingEmail(template) {
+                const emailPreview = document.getElementById('simulated-email');
+                emailPreview.innerHTML = `
+                    <div class="email-header">
+                        <div class="email-subject">${template.subject}</div>
+                        <div class="email-sender">From: ${template.sender}</div>
+                    </div>
+                    <div class="email-body">
+                        ${template.body.split('\n').map(line => `<p>${line}</p>`).join('')}
+                    </div>
+                `;
+            }
+            
+            function simulateAIDetection(type, sophistication) {
+                let detectionScore = 0;
+                let userRisk = 'LOW';
+                let action = 'MONITOR';
+                
+                // Simulate AI detection based on type and sophistication
+                switch(sophistication) {
+                    case 'basic':
+                        detectionScore = 95;
+                        userRisk = 'LOW';
+                        action = 'BLOCK';
+                        break;
+                    case 'intermediate':
+                        detectionScore = 80;
+                        userRisk = 'MEDIUM';
+                        action = 'QUARANTINE';
+                        break;
+                    case 'advanced':
+                        detectionScore = 60;
+                        userRisk = 'HIGH';
+                        action = 'ALERT';
+                        break;
+                    case 'ai-generated':
+                        detectionScore = 40;
+                        userRisk = 'HIGH';
+                        action = 'ENHANCED MONITORING';
+                        break;
+                }
+                
+                updateSimulationResults(detectionScore, userRisk, action);
+            }
+            
+            function updateSimulationResults(detectionScore, userRisk, action) {
+                document.getElementById('detection-confidence').textContent = detectionScore + '%';
+                document.getElementById('user-risk').textContent = userRisk;
+                document.getElementById('recommended-action').textContent = action;
+                
+                // Update colors based on risk
+                const confidenceElement = document.getElementById('detection-confidence');
+                const riskElement = document.getElementById('user-risk');
+                const actionElement = document.getElementById('recommended-action');
+                
+                if (detectionScore > 70) {
+                    confidenceElement.className = 'result-value value-danger';
+                } else if (detectionScore > 40) {
+                    confidenceElement.className = 'result-value value-warning';
+                } else {
+                    confidenceElement.className = 'result-value value-safe';
+                }
+                
+                riskElement.className = `result-value value-${userRisk === 'HIGH' ? 'danger' : userRisk === 'MEDIUM' ? 'warning' : 'safe'}`;
+                actionElement.className = `result-value value-${action === 'BLOCK' ? 'danger' : action === 'QUARANTINE' ? 'warning' : 'safe'}`;
+            }
+            
+            function showAIDefense() {
+                updateSimulationResults(95, 'LOW', 'BLOCKED');
+                addSimulationLog('Email blocked by AI protection system', 'success');
+                addSimulationLog('User alerted about phishing attempt', 'info');
+                addSimulationLog('Threat intelligence updated', 'info');
+            }
+            
+            function addSimulationLog(message, type = 'info') {
+                const logContainer = document.getElementById('simulation-log');
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry ${type}`;
+                
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                
+                logEntry.innerHTML = `
+                    <span class="timestamp">${timeString}</span>
+                    <span class="message">${message}</span>
+                `;
+                
+                logContainer.insertBefore(logEntry, logContainer.firstChild);
+                
+                while (logContainer.children.length > 10) {
+                    logContainer.removeChild(logContainer.lastChild);
+                }
+            }
+        }
+
+        // ==================== STATS COUNTER ====================
+        function initStatsCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                counter.textContent = target.toLocaleString();
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current).toLocaleString();
+                            }
+                        }, 16);
+                        
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+        }
+
+        // ==================== SCROLL ANIMATIONS ====================
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.problem-card, .feature-card, .framework-step').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        }
+
+        // ==================== DASHBOARD FUNCTIONALITY ====================
+        function initDashboard() {
+            initDashboardCharts();
+            startRealTimeUpdates();
+            loadInitialData();
+        }
+
+        function initDashboardCharts() {
+            const threatCtx = document.getElementById('threatChart');
+            if (threatCtx) {
+                new Chart(threatCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['CEO Fraud', 'Credential Phishing', 'Malware', 'Invoice Scams', 'Other'],
+                        datasets: [{
+                            data: [35, 25, 20, 15, 5],
+                            backgroundColor: ['#ff6b6b', '#ffa726', '#42a5f5', '#ab47bc', '#66bb6a'],
+                            borderWidth: 2,
+                            borderColor: '#0f0f23'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: '#ffffff', font: { size: 12 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const performanceCtx = document.getElementById('performanceChart');
+            if (performanceCtx) {
+                new Chart(performanceCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+                        datasets: [{
+                            label: 'Emails Scanned',
+                            data: [1250, 980, 2100, 1800, 1650, 1400],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }, {
+                            label: 'Threats Detected',
+                            data: [12, 8, 25, 18, 15, 10],
+                            borderColor: '#f093fb',
+                            backgroundColor: 'rgba(240, 147, 251, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#ffffff' } },
+                            y: { grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#ffffff' } }
+                        },
+                        plugins: {
+                            legend: { labels: { color: '#ffffff' } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function startRealTimeUpdates() {
+            setInterval(() => {
+                updateDashboardStats();
+                simulateRealTimeEvents();
+            }, 5000);
+            updateDashboardStats();
+        }
+
+        function updateDashboardStats() {
+            const emailsScanned = Math.floor(Math.random() * 5000) + 15000;
+            const threatsBlocked = Math.floor(Math.random() * 50) + 120;
+            const responseTime = Math.floor(Math.random() * 20) + 30;
+            const aiAccuracy = 97 + Math.floor(Math.random() * 2);
+            
+            document.getElementById('emails-scanned').textContent = emailsScanned.toLocaleString();
+            document.getElementById('threats-blocked').textContent = threatsBlocked.toLocaleString();
+            document.getElementById('response-time').textContent = responseTime + 'ms';
+            document.getElementById('ai-accuracy').textContent = aiAccuracy + '%';
+        }
+
+        function simulateRealTimeEvents() {
+            if (Math.random() > 0.7) {
+                const events = [
+                    'AI model retraining completed',
+                    'New phishing pattern detected',
+                    'Threat intelligence database updated',
+                    'Suspicious sender added to watchlist',
+                    'Behavioral analysis model optimized'
+                ];
+                
+                const randomEvent = events[Math.floor(Math.random() * events.length)];
+                addSecurityLog(randomEvent, 'info');
+            }
+        }
+
+        function addSecurityLog(message, type = 'info') {
+            const logContainer = document.getElementById('security-log');
+            if (!logContainer) return;
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            
+            logEntry.innerHTML = `
+                <span class="log-time">${timeString}</span>
+                <span class="log-message">${message}</span>
+            `;
+            
+            logContainer.insertBefore(logEntry, logContainer.firstChild);
+            
+            while (logContainer.children.length > 10) {
+                logContainer.removeChild(logContainer.lastChild);
+            }
+        }
+
+        function loadInitialData() {
+            setTimeout(() => {
+                addSecurityLog('SHIELDMAIL AI system initialized', 'success');
+                addSecurityLog('All AI models loaded and active', 'info');
+                addSecurityLog('Real-time email monitoring started', 'success');
+            }, 1000);
+        }
+
+        function runThreatScan() {
+            addSecurityLog('Initiating comprehensive threat scan...', 'warning');
+            
+            let progress = 0;
+            const scanInterval = setInterval(() => {
+                progress += 10;
+                addSecurityLog(`Threat scan progress: ${progress}%`, 'info');
+                
+                if (progress >= 100) {
+                    clearInterval(scanInterval);
+                    addSecurityLog('Threat scan completed - No new threats found', 'success');
+                }
+            }, 500);
+        }
+
+        function updateAImodels() {
+            addSecurityLog('Updating AI detection models...', 'warning');
+            
+            setTimeout(() => {
+                addSecurityLog('AI models updated successfully', 'success');
+                addSecurityLog('New phishing patterns integrated', 'info');
+                addSecurityLog('Detection accuracy improved to 99.8%', 'success');
+            }, 2000);
+        }
+
+        function generateSecurityReport() {
+            addSecurityLog('Generating security assessment report...', 'info');
+            
+            setTimeout(() => {
+                addSecurityLog('Security report generated and saved', 'success');
+                
+                const reportData = {
+                    timestamp: new Date().toISOString(),
+                    emailsScanned: document.getElementById('emails-scanned')?.textContent || '0',
+                    threatsBlocked: document.getElementById('threats-blocked')?.textContent || '0',
+                    aiAccuracy: document.getElementById('ai-accuracy')?.textContent || '0%',
+                    summary: 'All systems operating at optimal performance'
+                };
+                
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(reportData, null, 2));
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", dataStr);
+                downloadAnchor.setAttribute("download", "shieldmail-security-report.json");
+                downloadAnchor.click();
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
